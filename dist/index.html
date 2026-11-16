@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#075f49">
+  <meta name="description" content="Mualim Tajwid — entraînement à la récitation et leçons de tajwid.">
+  <title>Mualim Tajwid</title>
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="brand" data-route="home" aria-label="Accueil Mualim Tajwid">
+        <img src="logo.png" alt="" class="brand-logo">
+        <span><strong>Mualim Tajwid</strong><small>Réciter · Comprendre · Progresser</small></span>
+      </button>
+      <nav aria-label="Navigation principale">
+        <button data-route="home" class="nav-btn active">Accueil</button>
+        <button data-route="recite" class="nav-btn">Récitation</button>
+        <button data-route="courses" class="nav-btn">Leçons</button>
+      </nav>
+      <span class="offline-pill"><i></i> Web</span>
+    </header>
+
+    <main>
+      <section id="home" class="page active">
+        <div class="hero card emerald">
+          <div class="hero-copy">
+            <span class="eyebrow">ٱقْرَأْ وَٱرْتَقِ</span>
+            <h1>Améliorez votre récitation,<br><em>un verset à la fois.</em></h1>
+            <p>Choisissez un verset, récitez lentement et recevez une analyse textuelle ainsi que des repères de tajwid.</p>
+            <div class="hero-actions">
+              <button class="primary light" data-route="recite">Commencer à réciter</button>
+              <button class="secondary light-outline" data-route="courses">Parcourir les leçons</button>
+            </div>
+          </div>
+          <div class="hero-mark" aria-hidden="true">م</div>
+        </div>
+
+        <div class="section-title"><div><span class="eyebrow green">VOTRE PARCOURS</span><h2>Que souhaitez-vous faire ?</h2></div></div>
+        <div class="choice-grid">
+          <button class="choice-card" data-route="recite">
+            <span class="choice-icon mic">●</span><span><strong>Réciter un verset</strong><small>Analyse de la récitation et repères de tajwid</small></span><b>→</b>
+          </button>
+          <button class="choice-card" data-route="courses">
+            <span class="choice-icon book">⌁</span><span><strong>Suivre une leçon</strong><small>Quatre niveaux, exemples et progression</small></span><b>→</b>
+          </button>
+        </div>
+
+        <div class="how card">
+          <div class="how-copy"><span class="eyebrow green">COMMENT ÇA MARCHE</span><h2>Simple, guidé et respectueux de votre rythme</h2></div>
+          <ol><li><b>1</b><span><strong>Choisissez</strong><small>Une des 20 dernières sourates</small></span></li><li><b>2</b><span><strong>Récitez</strong><small>Lentement dans votre microphone</small></span></li><li><b>3</b><span><strong>Progressez</strong><small>Comparez le texte et les règles détectées</small></span></li></ol>
+        </div>
+      </section>
+
+      <section id="recite" class="page">
+        <div class="page-heading"><button class="back" data-route="home">←</button><div><span class="eyebrow green">RÉCITATION GUIDÉE</span><h1>Récitez lentement</h1><p>Articulez clairement et laissez vivre les ghounnas et les moudouds.</p></div></div>
+        <div class="recite-layout">
+          <div class="card selector-card">
+            <label>Sourate<select id="surahSelect"></select></label>
+            <label>Verset<select id="verseSelect"></select></label>
+            <div class="verse-nav"><button id="prevVerse">← Précédent</button><span id="verseCounter"></span><button id="nextVerse">Suivant →</button></div>
+          </div>
+          <article class="card verse-card">
+            <span id="verseRef" class="verse-ref"></span>
+            <p id="verseArabic" class="arabic" lang="ar" dir="rtl"></p>
+            <p class="recite-tip">Conseil : récitez posément, sans presser les syllabes.</p>
+          </article>
+          <div class="card recording-card">
+            <div id="recordStatus" class="record-status"><i></i><span>Prêt à écouter</span></div>
+            <button id="micButton" class="big-mic" aria-label="Commencer la récitation"><span>●</span></button>
+            <h2 id="micTitle">Appuyez pour réciter</h2>
+            <p id="micHelp">Autorisez le microphone si votre navigateur le demande.</p>
+            <div id="liveTranscript" class="live-transcript" aria-live="polite"></div>
+            <button id="analyzeButton" class="primary full" disabled>Arrêter et analyser</button>
+            <p id="browserWarning" class="warning hidden"></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="results" class="page">
+        <div class="page-heading"><button class="back" data-route="recite">←</button><div><span class="eyebrow green">CORRECTION</span><h1>Résultat de votre récitation</h1><p id="resultRef"></p></div></div>
+        <div class="result-grid">
+          <div class="score-card card"><div class="score-ring"><strong id="scoreValue">0%</strong><span>fidélité</span></div><div><h2 id="scoreTitle">Analyse terminée</h2><p id="scoreText"></p></div></div>
+          <div class="card transcript-card"><span class="label">Texte reconnu</span><p id="recognizedText" dir="rtl" lang="ar"></p></div>
+          <div class="card rules-card"><div class="section-title compact"><div><span class="eyebrow green">TAJWID</span><h2>Règles présentes dans le verset</h2></div></div><div id="rulesList" class="rules-list"></div></div>
+        </div>
+        <div class="bottom-actions"><button class="secondary" data-route="recite">Recommencer</button><button id="resultNext" class="primary">Verset suivant</button></div>
+      </section>
+
+      <section id="courses" class="page">
+        <div class="page-heading"><button class="back" data-route="home">←</button><div><span class="eyebrow green">PARCOURS DE TAJWID</span><h1>Apprendre pas à pas</h1><p>Quatre niveaux progressifs, des règles claires et des exemples à écouter.</p></div></div>
+        <div id="levelsGrid" class="levels-grid"></div>
+      </section>
+
+      <section id="lessons" class="page">
+        <div class="page-heading"><button class="back" data-route="courses">←</button><div><span id="lessonLevel" class="eyebrow green"></span><h1 id="lessonTitle"></h1><p id="lessonObjective"></p></div></div>
+        <div class="lesson-layout"><aside id="lessonMenu" class="card lesson-menu"></aside><article class="card lesson-content"><span id="lessonSection" class="eyebrow green"></span><div id="lessonBody"></div><div id="lessonExamples"></div></article></div>
+      </section>
+    </main>
+
+    <footer><span>Mualim Tajwid</span><small>Outil pédagogique — l’analyse automatique reste indicative et ne remplace pas un enseignant qualifié.</small></footer>
+  </div>
+
+  <div id="onboarding" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="onboardingTitle">
+    <div class="modal-card card"><img src="logo.png" alt="Logo Mualim Tajwid"><span class="eyebrow green">BIENVENUE</span><h2 id="onboardingTitle">Votre compagnon de récitation</h2><p>Entraînez-vous sur les 20 dernières sourates et apprenez les règles essentielles du tajwid.</p><button id="startApp" class="primary full">Découvrir l’application</button></div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
