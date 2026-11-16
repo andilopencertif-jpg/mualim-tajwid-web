@@ -18,6 +18,7 @@
       </button>
       <nav aria-label="Navigation principale">
         <button data-route="home" class="nav-btn active">Accueil</button>
+        <button data-route="calibration" class="nav-btn">Mesure</button>
         <button data-route="recite" class="nav-btn">Récitation</button>
         <button data-route="courses" class="nav-btn">Leçons</button>
       </nav>
@@ -40,7 +41,10 @@
         </div>
 
         <div class="section-title"><div><span class="eyebrow green">VOTRE PARCOURS</span><h2>Que souhaitez-vous faire ?</h2></div></div>
-        <div class="choice-grid">
+        <div class="choice-grid three">
+          <button class="choice-card" data-route="calibration">
+            <span class="choice-icon measure">⌁</span><span><strong>Mesurer mon rythme</strong><small>Six mots pour adapter les repères à votre voix</small></span><b>→</b>
+          </button>
           <button class="choice-card" data-route="recite">
             <span class="choice-icon mic">●</span><span><strong>Réciter un verset</strong><small>Analyse de la récitation et repères de tajwid</small></span><b>→</b>
           </button>
@@ -53,6 +57,22 @@
           <div class="how-copy"><span class="eyebrow green">COMMENT ÇA MARCHE</span><h2>Simple, guidé et respectueux de votre rythme</h2></div>
           <ol><li><b>1</b><span><strong>Choisissez</strong><small>Une des 20 dernières sourates</small></span></li><li><b>2</b><span><strong>Récitez</strong><small>Lentement dans votre microphone</small></span></li><li><b>3</b><span><strong>Progressez</strong><small>Comparez le texte et les règles détectées</small></span></li></ol>
         </div>
+      </section>
+
+      <section id="calibration" class="page">
+        <div class="page-heading"><button class="back" data-route="home">←</button><div><span class="eyebrow green">MESURE PERSONNELLE</span><h1>Mesure de votre rythme</h1><p>Récitez les six mots dans l’ordre, assez vite et naturellement, sans prolonger les syllabes.</p></div></div>
+        <div class="card calibration-card">
+          <div class="calibration-head"><span id="calibrationStep">Étape 1 sur 6</span><div id="calibrationDots" class="calibration-dots"></div></div>
+          <p id="calibrationArabic" class="arabic calibration-word" dir="rtl" lang="ar"></p>
+          <strong id="calibrationReading" class="calibration-reading"></strong>
+          <p id="calibrationPurpose" class="calibration-purpose"></p>
+          <button id="calibrationMic" class="big-mic" aria-label="Enregistrer le mot de mesure"><span>●</span></button>
+          <p id="calibrationHelp">Appuyez pour enregistrer ce mot.</p>
+          <p id="calibrationWarning" class="warning hidden"></p>
+          <div id="calibrationSamples" class="calibration-samples"></div>
+          <div id="calibrationSummary" class="calibration-summary hidden"></div>
+        </div>
+        <div class="bottom-actions"><button id="restartCalibration" class="secondary hidden">Recommencer la mesure</button><button id="calibrationContinue" class="primary hidden" data-route="recite">Passer à la récitation</button></div>
       </section>
 
       <section id="recite" class="page">
@@ -105,8 +125,9 @@
   </div>
 
   <div id="onboarding" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="onboardingTitle">
-    <div class="modal-card card"><img src="logo.png" alt="Logo Mualim Tajwid"><span class="eyebrow green">BIENVENUE</span><h2 id="onboardingTitle">Votre compagnon de récitation</h2><p>Entraînez-vous sur les 20 dernières sourates et apprenez les règles essentielles du tajwid.</p><button id="startApp" class="primary full">Découvrir l’application</button></div>
+    <div class="modal-card card"><button id="skipOnboarding" class="modal-skip">Passer</button><img src="logo.png" alt="Logo Mualim Tajwid"><span class="eyebrow green">BIENVENUE</span><h2 id="onboardingTitle"></h2><p id="onboardingDescription"></p><div id="onboardingDots" class="onboarding-dots"></div><button id="startApp" class="primary full"></button></div>
   </div>
+  <script src="course-data.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
