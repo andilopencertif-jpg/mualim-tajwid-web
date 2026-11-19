@@ -85,15 +85,12 @@
         </div>
         <div id="recitationSession" class="recitation-session hidden">
           <div class="session-header"><button id="changeSurah" class="back">←</button><div><span id="sessionSurah" class="eyebrow green"></span><h1 id="sessionProgress">Verset 1</h1></div></div>
-          <div class="card recognized-card">
-            <span class="label">TEXTE RECONNU</span>
-            <div id="liveTranscript" class="live-transcript session-transcript" dir="ltr" aria-live="polite">Votre récitation apparaîtra ici.</div>
-            <div id="recognitionFeedback" class="recognition-feedback hidden"></div>
-          </div>
-          <article class="card verse-card session-verse">
+          <article class="card verse-card session-verse live-verse-card">
             <span id="verseRef" class="verse-ref"></span>
-            <p id="verseArabic" class="arabic" lang="ar" dir="rtl"></p>
+            <p id="verseArabic" class="arabic colored-verse" lang="ar" dir="rtl" aria-live="polite"></p>
             <p class="recite-tip">Conseil : récitez lentement et clairement.</p>
+            <div id="recognitionFeedback" class="recognition-feedback hidden"></div>
+            <div id="manualRestartNotice" class="manual-restart hidden">Une erreur a été détectée. Appuyez sur le microphone pour recommencer.</div>
           </article>
           <div class="session-micro">
             <div id="recordStatus" class="record-status"><i></i><span>Prêt à écouter</span></div>
@@ -110,12 +107,12 @@
         <div class="page-heading"><button class="back" data-route="recite">←</button><div><span class="eyebrow green">CORRECTION</span><h1>Résultat de votre récitation</h1><p id="resultRef"></p></div></div>
         <div class="result-grid">
           <div class="score-card card"><div class="score-ring"><strong id="scoreValue">0%</strong><span>fidélité</span></div><div><h2 id="scoreTitle">Analyse terminée</h2><p id="scoreText"></p></div></div>
-          <div class="card transcript-card"><span class="label">Texte reconnu</span><p id="recognizedText" dir="rtl" lang="ar"></p></div>
+          <div class="card transcript-card correction-verse-card"><span class="label">VERSET CORRIGÉ</span><p id="correctionVerse" class="arabic colored-verse" dir="rtl" lang="ar"></p></div>
           <div class="card text-errors-card"><span class="label">ERREURS À CORRIGER</span><div id="textErrors"></div></div>
           <div class="card rules-card"><div class="section-title compact"><div><span class="eyebrow green">TAJWID</span><h2>Règles présentes dans le verset</h2></div></div><div id="rulesList" class="rules-list"></div></div>
         </div>
         <div id="autoAdvanceNotice" class="auto-advance hidden"><span>✓</span><div><strong>Récitation validée</strong><small>Passage automatique au verset suivant…</small></div></div>
-        <div class="bottom-actions"><button class="secondary" data-route="recite">Recommencer</button><button id="resultNext" class="primary">Verset suivant</button></div>
+        <div class="bottom-actions"><button id="retryVerse" class="primary">Revenir au verset et appuyer sur le microphone</button></div>
       </section>
 
       <section id="courses" class="page">
