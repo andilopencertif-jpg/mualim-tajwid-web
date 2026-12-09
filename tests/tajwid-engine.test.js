@@ -1,0 +1,16 @@
+const assert=require('node:assert/strict');
+const t=require('../dist/tajwid-engine.js');
+const names=s=>t.rules(s).map(r=>r.name);
+assert(names('مِن شَرِّ مَا خَلَقَ').includes('Ikhfa'));
+assert(names('مِن شَرِّ مَا خَلَقَ').includes('Madd naturel'));
+assert(names('مِن شَرِّ مَا خَلَقَ').includes('Qalqalah à l’arrêt'));
+assert(names('وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ').includes('Idgham sans ghounna'));
+assert(names('وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ').includes('Idhhar'));
+assert(names('تَرْمِيهِم بِحِجَارَةٍ مِّن سِجِّيلٍ').includes('Ikhfa shafawi'));
+assert(names('إِذَا جَآءَ نَصْرُ ٱللَّهِ وَٱلْفَتْحُ').includes('Madd muttasil'));
+assert(!names('مِنْ رَبِّهِمْ').includes('Idgham avec ghounna'));
+assert.equal(t.align('بسمالله','بسالله').distance,1);
+assert.equal(t.align('بسمالله','بسالله').ops.filter(x=>x.type!=='match').length,1);
+assert.equal(t.align('abc','abbc').ops.filter(x=>x.type==='insert').length,1);
+assert.deepEqual(t.activity([{dt:20,rms:.003},{dt:20,rms:.04},{dt:20,rms:.04},{dt:1000,rms:0}]),{activeMs:40,observedMs:120,peak:.04});
+console.log('12 assertions passed');

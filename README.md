@@ -26,3 +26,9 @@ Ouvrez ensuite <http://localhost:8765> dans un navigateur compatible avec la rec
 <https://mualim-tajwid-web.andil-opencertif.chatgpt.site>
 
 L’analyse automatique reste indicative et ne remplace pas l’accompagnement d’un enseignant qualifié.
+
+## V2 — branche de développement indépendante
+
+Le score correspond exclusivement au texte arabe normalisé. La correspondance exacte est distinguée des écarts, avec alignement par distance d’édition ; l’utilisateur peut continuer sans validation si la transcription diffère. Le microphone fournit une estimation locale d’activité sonore (RMS), hors silences approximatifs, sans conserver l’audio brut. La liste contextuelle des règles est partielle (Hafs) et ne prouve pas leur exécution. Le passage au verset suivant est proposé après consultation des résultats. Aucune évaluation individuelle des phonèmes, des madd, de la ghounna ou des makhârij n’est encore validée. La branche main et le Site original ne doivent pas être modifiés par le déploiement Render de cette branche.
+
+Tests : `node tests/tajwid-engine.test.js`.
